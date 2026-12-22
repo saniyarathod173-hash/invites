@@ -1,0 +1,2002 @@
+# invites
+Digital wedding invites for every occasion 
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aarav Turns One — 1st Birthday Invitation</title>
+
+  <!-- Storybook Display & Crisp UI Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. THREE BESPOKE STORYBOOK THEMES
+       ========================================================================== */
+    :root,
+    [data-theme="sage"] {
+      --outer-bg: #EFE9DF;
+      --bg: #FAF6F0;
+      --card: #FFFDF9;
+      --card-soft: #F7F2E8;
+      --primary: #667D69;
+      --primary-soft: rgba(102, 125, 105, 0.12);
+      --secondary: #C67D5B;
+      --gold: #C9A25B;
+      --gold-dark: #9B7736;
+      --gold-light: #EAD196;
+      --ink: #2B2825;
+      --muted: #6E6860;
+      --border: #E6DDD0;
+      --cover-bg: linear-gradient(165deg, #FAF5EC 0%, #EFE6D7 100%);
+      --nav-bg: rgba(255, 253, 249, 0.90);
+      --btn-text: #FFFDF9;
+      --balloon-1: #DCE6DD;
+      --balloon-2: #F4DFD4;
+      --balloon-3: #F5E8CD;
+    }
+
+    [data-theme="blush"] {
+      --outer-bg: #F3E5E8;
+      --bg: #FDF7F8;
+      --card: #FFFCFD;
+      --card-soft: #FAF0F2;
+      --primary: #C47485;
+      --primary-soft: rgba(196, 116, 133, 0.12);
+      --secondary: #B9836A;
+      --gold: #C9A25B;
+      --gold-dark: #9C783A;
+      --gold-light: #EED7A1;
+      --ink: #33252A;
+      --muted: #7B676E;
+      --border: #EEDCE0;
+      --cover-bg: linear-gradient(165deg, #FDF6F8 0%, #F5E5E9 100%);
+      --nav-bg: rgba(255, 252, 253, 0.90);
+      --btn-text: #FFFCFD;
+      --balloon-1: #F7DDE3;
+      --balloon-2: #F6E6D8;
+      --balloon-3: #F5E9CE;
+    }
+
+    [data-theme="navy"] {
+      --outer-bg: #111C30;
+      --bg: #1B2A44;
+      --card: #FFFDF9;
+      --card-soft: #F4F6FA;
+      --primary: #1B2A44;
+      --primary-soft: rgba(109, 148, 184, 0.16);
+      --secondary: #6D94B8;
+      --gold: #D4AF63;
+      --gold-dark: #9D7B33;
+      --gold-light: #F2D89B;
+      --ink: #1F2937;
+      --muted: #616E80;
+      --border: #DCE3EE;
+      --cover-bg: linear-gradient(165deg, #1E304F 0%, #121D32 100%);
+      --nav-bg: rgba(255, 253, 249, 0.94);
+      --btn-text: #FFFDF9;
+      --balloon-1: #D4E4F4;
+      --balloon-2: #F3E5C3;
+      --balloon-3: #DDE6F2;
+    }
+
+    /* ==========================================================================
+       2. RESET & MOBILE-FIRST STORYBOOK COLUMN
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--outer-bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background-color: var(--bg);
+      box-shadow: 0 0 0 1px rgba(201, 162, 91, 0.25), 0 24px 64px rgba(24, 20, 16, 0.16);
+      overflow-x: hidden;
+      transition: background-color 0.4s ease;
+    }
+
+    /* Subtle paper/starlight backdrop glow */
+    .app-shell::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 100%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(201, 162, 91, 0.11), transparent 44%),
+        radial-gradient(circle at 86% 78%, rgba(102, 125, 105, 0.09), transparent 46%);
+      z-index: 0;
+    }
+
+    /* Confetti Overlay Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1050;
+    }
+
+    /* Clean Recording Mode hides Studio Button */
+    body.clean-mode #studioBtn {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* ==========================================================================
+       3. TOP FLOATING CONTROLS (STUDIO CUSTOMIZE + AUDIO MUTE)
+       ========================================================================== */
+    .top-controls {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1020;
+      pointer-events: none;
+    }
+
+    .icon-btn {
+      pointer-events: auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 162, 91, 0.55);
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.10);
+      transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* ==========================================================================
+       4. TAP-TO-OPEN STORYBOOK COVER OVERLAY
+       ========================================================================== */
+    #coverOverlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 1000;
+      background: var(--cover-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      text-align: center;
+      overflow: hidden;
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s;
+    }
+
+    #coverOverlay.opened {
+      opacity: 0;
+      transform: translateX(-50%) scale(1.07);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Floating SVG Balloons & Twinkling Stars */
+    .cover-decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .float-slow {
+      animation: floatUpDown 5.5s ease-in-out infinite;
+    }
+    .float-med {
+      animation: floatUpDown 4.4s ease-in-out infinite 0.7s;
+    }
+    .twinkle {
+      animation: twinkleAnim 2.8s ease-in-out infinite;
+    }
+    .twinkle-2 {
+      animation: twinkleAnim 3.4s ease-in-out infinite 1.1s;
+    }
+
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes twinkleAnim {
+      0%, 100% { opacity: 0.3; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.15); }
+    }
+
+    .cover-arch {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 356px;
+      background: rgba(255, 253, 249, 0.94);
+      border: 1.5px solid var(--gold);
+      border-radius: 180px 180px 28px 28px;
+      padding: 48px 24px 36px;
+      box-shadow:
+        0 24px 60px rgba(45, 36, 24, 0.14),
+        inset 0 0 0 4px rgba(255, 253, 249, 0.9),
+        inset 0 0 0 5px rgba(201, 162, 91, 0.35);
+    }
+
+    .cover-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .cover-name {
+      font-size: 2.9rem;
+      line-height: 1.02;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .cover-sub {
+      font-size: 0.95rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+
+    /* Tactile 3D Gold Wax/Foil Seal Button */
+    .seal-btn {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 1.5px solid #F6E2B0;
+      cursor: pointer;
+      background: radial-gradient(circle at 32% 28%, #F2DC9F 0%, #CFA352 58%, #9B742C 100%);
+      color: #FFFDF8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow:
+        0 12px 28px rgba(155, 116, 44, 0.40),
+        inset 0 2px 6px rgba(255, 255, 255, 0.55),
+        inset 0 -4px 8px rgba(105, 74, 20, 0.45);
+      animation: sealPulse 2.3s infinite;
+      transition: transform 0.2s ease;
+    }
+    .seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 250, 236, 0.7);
+    }
+    .seal-btn:active {
+      transform: scale(0.94);
+    }
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow:
+          0 12px 28px rgba(155, 116, 44, 0.38),
+          inset 0 2px 6px rgba(255, 255, 255, 0.55),
+          0 0 0 0 rgba(201, 162, 91, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 12px 28px rgba(155, 116, 44, 0.38),
+          inset 0 2px 6px rgba(255, 255, 255, 0.55),
+          0 0 0 15px rgba(201, 162, 91, 0);
+      }
+    }
+    .seal-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(92, 63, 14, 0.35);
+    }
+    .seal-txt {
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .cover-hint {
+      font-size: 0.74rem;
+      color: var(--gold-dark);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       5. MAIN INVITATION CONTENT & CARDS
+       ========================================================================== */
+    .main-wrap {
+      position: relative;
+      z-index: 2;
+      padding: 20px 16px 104px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(45, 36, 24, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sec-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    /* Hero Arched Card */
+    .hero-card {
+      border-radius: 210px 210px 26px 26px;
+      border: 1.5px solid rgba(201, 162, 91, 0.55);
+      text-align: center;
+      padding: 40px 20px 28px;
+      box-shadow:
+        0 14px 36px rgba(45, 36, 24, 0.08),
+        inset 0 0 0 4px var(--card),
+        inset 0 0 0 5px rgba(201, 162, 91, 0.22);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* Circular Baby Portrait Frame */
+    .portrait-ring {
+      width: 144px;
+      height: 144px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      box-shadow: 0 10px 24px rgba(155, 119, 54, 0.22);
+    }
+    .portrait-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--card-soft);
+      border: 2px solid var(--card);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .portrait-inner.has-photo img {
+      display: block;
+    }
+    .portrait-inner.has-photo svg {
+      display: none;
+    }
+
+    .hero-name {
+      font-size: 2.75rem;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--secondary);
+      margin: 6px 0 12px;
+    }
+
+    .hero-msg {
+      font-size: 0.87rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 340px;
+      margin: 0 auto 18px;
+    }
+
+    .date-strip {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 16px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .date-strip strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .date-strip span {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* First Year Highlights 3-Card Strip */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .hl-box {
+      background: var(--card-soft);
+      border: 1px dashed rgba(201, 162, 91, 0.55);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+    .hl-icon {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+    .hl-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .hl-sub {
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       6. INTERACTIVE SCRATCH-TO-REVEAL DATE MEDALLION
+       ========================================================================== */
+    .scratch-wrap {
+      text-align: center;
+    }
+    .scratch-stage {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(155, 119, 54, 0.18);
+      overflow: hidden;
+      background: radial-gradient(circle at center, #FFFDF9 0%, #F7EFE0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .scratch-under-tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 6px;
+    }
+    .scratch-under-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .scratch-under-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      cursor: pointer;
+      touch-action: none;
+      transition: opacity 0.6s ease;
+    }
+    #scratchCanvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .scratch-helper {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .reveal-fallback-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-dark);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .reveal-fallback-btn:hover {
+      background: var(--card-soft);
+    }
+
+    /* ==========================================================================
+       7. LIVE COUNTDOWN TIMER
+       ========================================================================== */
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .cd-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 6px;
+      text-align: center;
+    }
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .cd-lbl {
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       8. CELEBRATION SCHEDULE
+       ========================================================================== */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .t-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+    }
+    .t-time {
+      min-width: 78px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--btn-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+    .t-info h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .t-info p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       9. VENUE, GOOGLE MAPS & CALENDAR BUTTONS
+       ========================================================================== */
+    .venue-box {
+      text-align: center;
+    }
+    .venue-name {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .venue-addr {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 12px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.80rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--btn-text);
+    }
+    .btn-outline {
+      background: var(--card-soft);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+    }
+    .btn-wa {
+      background: #1F7A4C;
+      color: #FFFFFF;
+      width: 100%;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       10. BLESSINGS WALL & ONE-TAP WHATSAPP RSVP
+       ========================================================================== */
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .wish-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .wish-chip {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .wish-chip:hover,
+    .wish-chip.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .rsvp-confirm-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--card-soft);
+      border: 1px solid var(--gold);
+      text-align: center;
+    }
+    .rsvp-confirm-box.show {
+      display: block;
+    }
+    .rsvp-confirm-box p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* Warm Wishes Wall */
+    .wishes-wall-header {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .wishes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .wish-card {
+      background: var(--card-soft);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .wish-card-msg {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .wish-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.70rem;
+      color: var(--muted);
+    }
+    .wish-card-meta strong {
+      color: var(--primary);
+    }
+
+    /* ==========================================================================
+       11. HOSTS FOOTER & FROSTED BOTTOM QUICK-NAV
+       ========================================================================== */
+    .hosts-footer {
+      text-align: center;
+      padding: 10px 12px 6px;
+    }
+    [data-theme="navy"] .hosts-footer {
+      color: #DCE5F2;
+    }
+    [data-theme="navy"] .hosts-footer p {
+      color: #B4C3D8;
+    }
+    [data-theme="navy"] .hosts-footer strong {
+      color: #F2D89B;
+    }
+    .hosts-footer p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .hosts-footer strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin: 4px 0;
+    }
+    .dress-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 162, 91, 0.45);
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--card);
+    }
+    .footer-credit {
+      text-align: center;
+      font-size: 0.68rem;
+      color: #9A9287;
+      margin-top: 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 428px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(201, 162, 91, 0.45);
+      border-radius: 999px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px;
+      gap: 4px;
+      box-shadow: 0 10px 28px rgba(24, 20, 16, 0.14);
+      z-index: 900;
+    }
+    .bottom-nav a {
+      text-decoration: none;
+      text-align: center;
+      padding: 9px 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink);
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .bottom-nav a.hi {
+      background: var(--primary);
+      color: var(--btn-text);
+    }
+
+    /* ==========================================================================
+       12. STUDIO CUSTOMIZE DRAWER (DESIGNER 2-MIN CLIENT EDITOR)
+       ========================================================================== */
+    .drawer-scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 14, 12, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1030;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .drawer-scrim.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .studio-drawer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -105%);
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #1C1A18;
+      color: #F6F1EA;
+      border-bottom: 1px solid rgba(201, 162, 91, 0.45);
+      padding: 20px 18px 28px;
+      z-index: 1040;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .studio-drawer.open {
+      transform: translate(-50%, 0);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .drawer-head h3 {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #EAD196;
+    }
+    .drawer-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(234, 209, 150, 0.45);
+      background: transparent;
+      color: #FFF;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    .theme-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .theme-pill {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #E5DED4;
+      font-size: 0.70rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .theme-pill.active {
+      border-color: #EAD196;
+      background: rgba(234, 209, 150, 0.16);
+      color: #FFF;
+    }
+
+    .st-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .st-field {
+      margin-bottom: 10px;
+    }
+    .st-field label {
+      display: block;
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #BFB5A8;
+      margin-bottom: 4px;
+    }
+    .st-field input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+      color: #FFF;
+      font-family: inherit;
+      font-size: 0.80rem;
+      outline: none;
+    }
+    .st-field input:focus {
+      border-color: #EAD196;
+    }
+
+    .st-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(234, 209, 150, 0.5);
+      background: rgba(234, 209, 150, 0.12);
+      color: #F4DFB0;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .st-btn.gold {
+      background: linear-gradient(135deg, #E8CE8E, #C49945);
+      border-color: #E8CE8E;
+      color: #1C1A18;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      background: #1C1A18;
+      color: #F4DFB0;
+      border: 1px solid #C9A25B;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      z-index: 1100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body data-theme="sage">
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Controls: Discreet Studio Customize + Audio Mute/Unmute -->
+    <div class="top-controls">
+      <button class="icon-btn" id="studioBtn" title="Studio Customize" aria-label="Open Studio Customize">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="audioBtn" title="Toggle Music-Box Chime" aria-label="Toggle Audio">
+        <svg id="iconSoundOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="iconSoundOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ======================================================================
+         STUDIO CUSTOMIZE DRAWER (2-MIN CLIENT EDITOR + EXPORT INDEX.HTML)
+         ====================================================================== -->
+    <div class="drawer-scrim" id="drawerScrim"></div>
+    <aside class="studio-drawer" id="studioDrawer" aria-label="Studio Customize Drawer">
+      <div class="drawer-head">
+        <h3>Studio Customize (Client Editor)</h3>
+        <button class="drawer-close" id="closeDrawerBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="theme-pills">
+        <button type="button" class="theme-pill active" data-theme-pick="sage">Sage &amp; Gold</button>
+        <button type="button" class="theme-pill" data-theme-pick="blush">Blush Fairy</button>
+        <button type="button" class="theme-pill" data-theme-pick="navy">Starry Navy</button>
+      </div>
+
+      <div class="st-grid-2">
+        <div class="st-field">
+          <label for="stShortName">Baby Short Name</label>
+          <input type="text" id="stShortName" />
+        </div>
+        <div class="st-field">
+          <label for="stFullName">Baby Full Name</label>
+          <input type="text" id="stFullName" />
+        </div>
+      </div>
+
+      <div class="st-grid-2">
+        <div class="st-field">
+          <label for="stEventISO">Event Date &amp; Time (ISO)</label>
+          <input type="text" id="stEventISO" />
+        </div>
+        <div class="st-field">
+          <label for="stScratchDate">Scratch Reveal Text</label>
+          <input type="text" id="stScratchDate" />
+        </div>
+      </div>
+
+      <div class="st-grid-2">
+        <div class="st-field">
+          <label for="stDisplayDate">Display Date</label>
+          <input type="text" id="stDisplayDate" />
+        </div>
+        <div class="st-field">
+          <label for="stDisplayTime">Display Time &amp; City</label>
+          <input type="text" id="stDisplayTime" />
+        </div>
+      </div>
+
+      <div class="st-field">
+        <label for="stVenueName">Venue Name</label>
+        <input type="text" id="stVenueName" />
+      </div>
+      <div class="st-field">
+        <label for="stVenueAddr">Venue Address</label>
+        <input type="text" id="stVenueAddr" />
+      </div>
+      <div class="st-field">
+        <label for="stMapsUrl">Google Maps Link</label>
+        <input type="url" id="stMapsUrl" />
+      </div>
+
+      <div class="st-grid-2">
+        <div class="st-field">
+          <label for="stWhatsapp">WhatsApp (91 + 10 digits)</label>
+          <input type="tel" id="stWhatsapp" />
+        </div>
+        <div class="st-field">
+          <label for="stDress">Dress Code</label>
+          <input type="text" id="stDress" />
+        </div>
+      </div>
+
+      <div class="st-field">
+        <label for="stHosts">Parents / Hosts Name</label>
+        <input type="text" id="stHosts" />
+      </div>
+
+      <div class="st-field" style="padding:10px; border:1px dashed rgba(234,209,150,0.4); border-radius:10px;">
+        <label for="stPhotoUpload" style="color:#EAD196;">Baby Photo Upload (Optional)</label>
+        <input type="file" id="stPhotoUpload" accept="image/*" style="border:none; padding:4px 0; background:transparent;" />
+        <button type="button" class="st-btn" id="resetPhotoBtn" style="margin-top:6px; padding:6px;">Use Default Teddy Illustration</button>
+      </div>
+
+      <div class="st-grid-2">
+        <button type="button" class="st-btn gold" id="applyStudioBtn">Apply Changes</button>
+        <button type="button" class="st-btn" id="replayCoverBtn">Replay Cover</button>
+      </div>
+      <button type="button" class="st-btn" id="cleanModeBtn">Hide Studio Button (Clean Reel Mode)</button>
+      <button type="button" class="st-btn gold" id="exportHtmlBtn">Download Client index.html</button>
+    </aside>
+
+    <!-- ======================================================================
+         1. TAP-TO-OPEN STORYBOOK COVER OVERLAY
+         ====================================================================== -->
+    <section id="coverOverlay" aria-label="Invitation Cover">
+      <div class="cover-decor" aria-hidden="true">
+        <svg width="100%" height="100%" viewBox="0 0 420 760" preserveAspectRatio="xMidYMid slice">
+          <!-- Floating Pastel Balloons -->
+          <g class="float-slow">
+            <ellipse cx="62" cy="128" rx="26" ry="32" fill="var(--balloon-1)" stroke="var(--gold)" stroke-width="1.2" />
+            <path d="M62 160 Q58 188 66 212" stroke="var(--gold)" stroke-width="1" fill="none" opacity="0.7" />
+          </g>
+          <g class="float-med">
+            <ellipse cx="358" cy="148" rx="24" ry="30" fill="var(--balloon-2)" stroke="var(--gold)" stroke-width="1.2" />
+            <path d="M358 178 Q363 206 354 228" stroke="var(--gold)" stroke-width="1" fill="none" opacity="0.7" />
+          </g>
+          <g class="float-slow">
+            <ellipse cx="80" cy="635" rx="20" ry="25" fill="var(--balloon-3)" stroke="var(--gold)" stroke-width="1.1" />
+          </g>
+          <!-- Twinkling Stars -->
+          <g fill="var(--gold)">
+            <path class="twinkle" d="M128 76 L131 84 L139 87 L131 90 L128 98 L125 90 L117 87 L125 84 Z" />
+            <path class="twinkle-2" d="M312 88 L314 94 L320 96 L314 98 L312 104 L310 98 L304 96 L310 94 Z" />
+            <path class="twinkle" d="M342 628 L345 636 L353 639 L345 642 L342 650 L339 642 L331 639 L339 636 Z" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="cover-arch">
+        <div class="cover-tag">You Are Cordially Invited</div>
+        <h2 class="serif cover-name" id="covBabyName">Aarav</h2>
+        <p class="cover-sub" id="covBabySub">is turning ONE!</p>
+
+        <button class="seal-btn" id="openSealBtn" aria-label="Tap to Open Invitation">
+          <span class="seal-num">1st</span>
+          <span class="seal-txt">Tap to Open</span>
+        </button>
+
+        <div class="cover-hint">Tap the gold seal to unveil the celebration</div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MAIN INVITATION SECTIONS
+         ====================================================================== -->
+    <main class="main-wrap">
+      <!-- 2. HERO SECTION -->
+      <section class="card hero-card" id="secInvite">
+        <div class="hero-badge">First Birthday Celebration</div>
+
+        <!-- Circular Baby Portrait Frame (Default Bespoke Storybook Teddy + Balloons SVG) -->
+        <div class="portrait-ring">
+          <div class="portrait-inner" id="portraitInner">
+            <img id="babyPhotoImg" alt="Birthday Baby Portrait" />
+            <svg width="112" height="112" viewBox="0 0 120 120" fill="none" aria-label="Storybook Teddy Illustration">
+              <!-- Pastel Balloons Behind Teddy -->
+              <ellipse cx="32" cy="36" rx="13" ry="16" fill="var(--balloon-1)" stroke="var(--gold)" stroke-width="1.2" />
+              <ellipse cx="88" cy="34" rx="13" ry="16" fill="var(--balloon-2)" stroke="var(--gold)" stroke-width="1.2" />
+              <path d="M32 52 Q36 66 44 74" stroke="var(--gold)" stroke-width="1.1" />
+              <path d="M88 50 Q84 64 76 74" stroke="var(--gold)" stroke-width="1.1" />
+              <!-- Little Gold Crown -->
+              <path d="M48 34 L52 24 L60 30 L68 24 L72 34 Z" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="1" />
+              <!-- Teddy Ears -->
+              <circle cx="44" cy="46" r="9" fill="#D4B08C" stroke="#9E7956" stroke-width="1.2" />
+              <circle cx="76" cy="46" r="9" fill="#D4B08C" stroke="#9E7956" stroke-width="1.2" />
+              <circle cx="44" cy="46" r="4.5" fill="#EAD3BC" />
+              <circle cx="76" cy="46" r="4.5" fill="#EAD3BC" />
+              <!-- Teddy Head -->
+              <circle cx="60" cy="60" r="20" fill="#DEC09F" stroke="#9E7956" stroke-width="1.2" />
+              <ellipse cx="60" cy="66" rx="8.5" ry="6.5" fill="#F5E6D3" />
+              <circle cx="53" cy="57" r="2.1" fill="#3B2F28" />
+              <circle cx="67" cy="57" r="2.1" fill="#3B2F28" />
+              <ellipse cx="60" cy="64" rx="3" ry="2.2" fill="#6E4F3A" />
+              <path d="M57 68 Q60 71 63 68" stroke="#6E4F3A" stroke-width="1.3" stroke-linecap="round" />
+              <!-- Cute Bowtie & Body -->
+              <path d="M42 96 C42 82, 78 82, 78 96 L78 106 L42 106 Z" fill="#D4B08C" stroke="#9E7956" stroke-width="1.2" />
+              <path d="M52 81 L60 85 L52 89 Z M68 81 L60 85 L68 89 Z" fill="var(--primary)" />
+              <circle cx="60" cy="85" r="2.4" fill="var(--gold)" />
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="serif hero-name" id="heroFullName">Aarav Sharma</h1>
+        <div class="hero-sub">One Wonderful Year of Love &amp; Laughter</div>
+        <p class="hero-msg">
+          Twelve months of tiny giggles, warm cuddles, and endless joy! Come celebrate our little sunshine's very first birthday with cake, games, and treasured memories.
+        </p>
+
+        <div class="date-strip">
+          <strong id="heroDisplayDate">Sunday, 24 January 2027</strong>
+          <span id="heroDisplayTime">5:30 PM Onwards · Nagpur</span>
+        </div>
+
+        <!-- First Year Highlights 3-Card Strip -->
+        <div class="highlights-grid">
+          <div class="hl-box">
+            <div class="hl-icon">😊</div>
+            <div class="hl-title">First Smile</div>
+            <div class="hl-sub">Month 2</div>
+          </div>
+          <div class="hl-box">
+            <div class="hl-icon">🧸</div>
+            <div class="hl-title">First Word</div>
+            <div class="hl-sub">Month 8</div>
+          </div>
+          <div class="hl-box">
+            <div class="hl-icon">👣</div>
+            <div class="hl-title">First Steps</div>
+            <div class="hl-sub">Month 11</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. INTERACTIVE SCRATCH-TO-REVEAL DATE MEDALLION -->
+      <section class="card scratch-wrap">
+        <div class="sec-tag">Interactive Keepsake</div>
+        <h3 class="sec-title">Scratch to Reveal the Date</h3>
+
+        <div class="scratch-stage">
+          <div class="scratch-under-tag">You're Invited</div>
+          <div class="scratch-under-date" id="scratchRevealText">24 JAN 2027</div>
+          <div class="scratch-under-sub">Save the Date!</div>
+          <canvas id="scratchCanvas" width="240" height="240"></canvas>
+        </div>
+
+        <p class="scratch-helper" id="scratchHelper">Rub the gold foil with your finger or mouse</p>
+        <button type="button" class="reveal-fallback-btn" id="tapRevealBtn">Tap to Reveal</button>
+      </section>
+
+      <!-- 4. LIVE COUNTDOWN TIMER -->
+      <section class="card">
+        <div class="sec-tag">Counting Every Moment</div>
+        <h3 class="sec-title">Celebration Begins In</h3>
+        <div class="cd-grid">
+          <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Secs</div></div>
+        </div>
+      </section>
+
+      <!-- 5. CELEBRATION SCHEDULE -->
+      <section class="card" id="secSchedule">
+        <div class="sec-tag">Evening Flow</div>
+        <h3 class="sec-title">Celebration Schedule</h3>
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-time">5:30 PM</div>
+            <div class="t-info">
+              <h4>Welcome &amp; Kids' Play Zone</h4>
+              <p>Balloon art, magic corner &amp; welcome mocktails</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-time">7:00 PM</div>
+            <div class="t-info">
+              <h4>1st Birthday Cake Cutting</h4>
+              <p>Birthday song, wishes &amp; family portraits</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-time">8:00 PM</div>
+            <div class="t-info">
+              <h4>Dinner &amp; Return Gifts</h4>
+              <p>Celebratory dinner buffet with loved ones</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. VENUE, GOOGLE MAPS & CALENDAR CARD -->
+      <section class="card venue-box" id="secVenue">
+        <div class="sec-tag">Location</div>
+        <h3 class="sec-title">Party Venue</h3>
+        <div class="serif venue-name" id="venueNameDisplay">The Pride Hotel — Orchid Lawn</div>
+        <p class="venue-addr" id="venueAddrDisplay">Wardha Road, Near Airport, Nagpur, Maharashtra 440025</p>
+        <div class="btn-row">
+          <a id="mapsLinkBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">📍 Open Google Maps</a>
+          <button type="button" id="saveCalBtn" class="btn btn-outline">📅 Save to Calendar</button>
+        </div>
+      </section>
+
+      <!-- 7. BLESSINGS WALL & ONE-TAP WHATSAPP RSVP -->
+      <section class="card" id="secRsvp">
+        <div class="sec-tag">Confirm Your Presence</div>
+        <h3 class="sec-title">RSVP &amp; Birthday Wishes</h3>
+
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="guestName">Your Name / Family Name</label>
+            <input type="text" id="guestName" required placeholder="e.g., Priya & Rohit Kulkarni" />
+          </div>
+
+          <div class="st-grid-2">
+            <div class="field">
+              <label for="guestCount">Number of Guests</label>
+              <select id="guestCount">
+                <option value="1 Guest">1 Guest</option>
+                <option value="2 Guests" selected>2 Guests</option>
+                <option value="3 Guests">3 Guests</option>
+                <option value="4 Guests">4 Guests</option>
+                <option value="5+ Guests">5+ Guests</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guestAttend">Attendance</label>
+              <select id="guestAttend">
+                <option value="Yes, we will gladly attend!">Yes, we will gladly attend!</option>
+                <option value="Sending warm blessings from afar">Sending warm blessings from afar</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="guestWish">Birthday Wish (Optional — or tap a preset)</label>
+            <div class="wish-chips">
+              <button type="button" class="wish-chip" data-wish="Happy 1st Birthday, little star!">Happy 1st Birthday, little star!</button>
+              <button type="button" class="wish-chip" data-wish="May Allah/God bless you with endless joy!">May Allah/God bless you with endless joy!</button>
+              <button type="button" class="wish-chip" data-wish="Can't wait for cake & celebrations!">Can't wait for cake &amp; celebrations!</button>
+            </div>
+            <textarea id="guestWish" rows="2" placeholder="Write a sweet blessing for the birthday star..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">Post Wish &amp; Prepare WhatsApp RSVP</button>
+        </form>
+
+        <!-- Post-submit 1-tap WhatsApp Confirmation -->
+        <div class="rsvp-confirm-box" id="rsvpConfirmBox">
+          <p id="rsvpSummaryText">Your wish is live on the wall below! Tap below to send your RSVP directly to the hosts on WhatsApp.</p>
+          <a id="waConfirmBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa">💬 Confirm on WhatsApp</a>
+        </div>
+
+        <!-- Warm Wishes Wall -->
+        <div class="wishes-wall-header">
+          <div class="sec-tag">Blessings Wall</div>
+          <h4 class="serif" style="font-size:1.45rem; color:var(--ink);" id="wishesWallTitle">Warm Wishes for Aarav</h4>
+        </div>
+        <div class="wishes-list" id="wishesList"></div>
+      </section>
+
+      <!-- 8. HOSTS FOOTER -->
+      <footer class="hosts-footer">
+        <p>With lots of love &amp; excitement,</p>
+        <strong class="serif" id="hostsDisplay">Rohan &amp; Sneha Sharma</strong>
+        <div class="dress-pill">Dress Code: <span id="dressDisplay">Pastel / Smart Casual</span></div>
+        <div class="footer-credit" id="footerCredit" title="Triple-tap to restore Studio button">Interactive Storybook Invitation · Demo</div>
+      </footer>
+    </main>
+
+    <!-- 9. STICKY FROSTED BOTTOM QUICK-NAV BAR -->
+    <nav class="bottom-nav" aria-label="Quick Navigation">
+      <a href="#secInvite">Invite</a>
+      <a href="#secSchedule">Schedule</a>
+      <a href="#secVenue">Map</a>
+      <a href="#secRsvp" class="hi">RSVP</a>
+    </nav>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    /* ========================================================================
+       1. CONFIG (UPDATED DYNAMICALLY BY STUDIO DRAWER & CLIENT EXPORT)
+       ======================================================================== */
+    const DEFAULT_CONFIG = {
+      theme: "sage",
+      cleanMode: false,
+      babyShortName: "Aarav",
+      babyFullName: "Aarav Sharma",
+      eventISO: "2027-01-24T17:30:00+05:30",
+      displayDate: "Sunday, 24 January 2027",
+      displayTime: "5:30 PM Onwards · Nagpur",
+      scratchDateText: "24 JAN 2027",
+      venueName: "The Pride Hotel — Orchid Lawn",
+      venueAddress: "Wardha Road, Near Airport, Nagpur, Maharashtra 440025",
+      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Pride+Hotel+Wardha+Road+Nagpur",
+      whatsappNumber: "919876543210",
+      hostsName: "Rohan & Sneha Sharma",
+      dressCode: "Pastel / Smart Casual",
+      babyPhotoDataUrl: ""
+    };
+
+    const config = Object.assign({}, DEFAULT_CONFIG);
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("clean") === "1") {
+      config.cleanMode = true;
+    }
+
+    const wishesData = [
+      {
+        name: "Ananya & Vikram Joshi",
+        status: "Yes, we will gladly attend!",
+        wish: "Happy 1st Birthday, little star! May your first year be the start of a lifetime of joy and laughter."
+      },
+      {
+        name: "Nani & Nana",
+        status: "Yes, we will gladly attend!",
+        wish: "Endless blessings and love to our sweetest grandson. Can't wait for cake & celebrations!"
+      }
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* ========================================================================
+       2. WEB AUDIO API GENTLE MUSIC-BOX CHIME (NO EXTERNAL AUDIO FILES)
+       ======================================================================== */
+    let audioEnabled = false;
+    let audioCtx = null;
+
+    function playMusicBoxChime() {
+      if (!audioEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        // Soft lullaby / music-box arpeggio (C5 - E5 - G5 - B5 - C6)
+        const notes = [523.25, 659.25, 783.99, 987.77, 1046.50];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.032, now + i * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 1.4);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 1.5);
+        });
+      } catch (e) {
+        // Ignore browser autoplay restrictions
+      }
+    }
+
+    function setAudio(on) {
+      audioEnabled = on;
+      document.getElementById("iconSoundOn").style.display = on ? "block" : "none";
+      document.getElementById("iconSoundOff").style.display = on ? "none" : "block";
+      if (on) playMusicBoxChime();
+    }
+
+    document.getElementById("audioBtn").addEventListener("click", () => setAudio(!audioEnabled));
+
+    /* ========================================================================
+       3. LIGHTWEIGHT CELEBRATORY CONFETTI BURST (CANVAS OVERLAY)
+       ======================================================================== */
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const confettiCtx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 65) {
+      const colors = ["#C9A25B", "#EAD196", "#667D69", "#C67D5B", "#E8B7C2", "#7FA3C7"];
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight * 0.38;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.5 + Math.random() * 6.5;
+        confettiPieces.push({
+          x: cx + (Math.random() - 0.5) * 80,
+          y: cy + (Math.random() - 0.5) * 40,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3.5,
+          size: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 10,
+          life: 1.0
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.rot += p.vrot;
+        p.life -= 0.012;
+        confettiCtx.save();
+        confettiCtx.globalAlpha = Math.max(0, p.life);
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rot * Math.PI) / 180);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        confettiCtx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.life > 0 && p.y < confettiCanvas.height + 20);
+      if (confettiPieces.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    /* ========================================================================
+       4. TAP-TO-OPEN COVER INTERACTION
+       ======================================================================== */
+    const coverOverlay = document.getElementById("coverOverlay");
+    document.getElementById("openSealBtn").addEventListener("click", () => {
+      coverOverlay.classList.add("opened");
+      launchConfetti(75);
+      setAudio(true);
+    });
+
+    /* ========================================================================
+       5. REAL HTML5 CANVAS GOLD-FOIL SCRATCH-TO-REVEAL MEDALLION
+       ======================================================================== */
+    const scratchCanvas = document.getElementById("scratchCanvas");
+    const sCtx = scratchCanvas.getContext("2d", { willReadFrequently: true });
+    let isScratching = false;
+    let isRevealed = false;
+    let moveCounter = 0;
+
+    function initScratchCard() {
+      isRevealed = false;
+      scratchCanvas.classList.remove("cleared");
+      document.getElementById("scratchHelper").textContent = "Rub the gold foil with your finger or mouse";
+      document.getElementById("tapRevealBtn").style.display = "inline-block";
+
+      const w = scratchCanvas.width;
+      const h = scratchCanvas.height;
+      sCtx.globalCompositeOperation = "source-over";
+      const grad = sCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#E7CC8C");
+      grad.addColorStop(0.5, "#C79C4B");
+      grad.addColorStop(1, "#A67C32");
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, w, h);
+
+      // Subtle shimmer speckles
+      for (let i = 0; i < 240; i++) {
+        sCtx.fillStyle = i % 2 === 0 ? "rgba(255,250,235,0.22)" : "rgba(120,86,25,0.16)";
+        sCtx.beginPath();
+        sCtx.arc(Math.random() * w, Math.random() * h, Math.random() * 2.2, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      // Foil Label
+      sCtx.fillStyle = "#FFFDF6";
+      sCtx.font = "600 15px 'Plus Jakarta Sans', sans-serif";
+      sCtx.textAlign = "center";
+      sCtx.fillText("SCRATCH HERE", w / 2, h / 2 - 4);
+      sCtx.font = "500 11px 'Plus Jakarta Sans', sans-serif";
+      sCtx.fillStyle = "rgba(255,253,246,0.85)";
+      sCtx.fillText("✨ Reveal the Date ✨", w / 2, h / 2 + 18);
+    }
+
+    function getPointerPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * scratchCanvas.width,
+        y: ((clientY - rect.top) / rect.height) * scratchCanvas.height
+      };
+    }
+
+    function scratchAt(pos) {
+      if (isRevealed) return;
+      sCtx.globalCompositeOperation = "destination-out";
+      sCtx.beginPath();
+      sCtx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+      sCtx.fill();
+      moveCounter++;
+      if (moveCounter % 6 === 0) checkScratchPercent();
+    }
+
+    function checkScratchPercent() {
+      const data = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      let cleared = 0;
+      const total = data.length / 4;
+      for (let i = 3; i < data.length; i += 16) {
+        if (data[i] < 128) cleared++;
+      }
+      const ratio = cleared / (total / 4);
+      if (ratio >= 0.45) {
+        completeScratchReveal();
+      }
+    }
+
+    function completeScratchReveal() {
+      if (isRevealed) return;
+      isRevealed = true;
+      scratchCanvas.classList.add("cleared");
+      document.getElementById("scratchHelper").textContent = "Yay! We can't wait to celebrate with you ✨";
+      document.getElementById("tapRevealBtn").style.display = "none";
+      launchConfetti(45);
+    }
+
+    scratchCanvas.addEventListener("mousedown", (e) => { isScratching = true; scratchAt(getPointerPos(e)); });
+    window.addEventListener("mouseup", () => { isScratching = false; });
+    scratchCanvas.addEventListener("mousemove", (e) => { if (isScratching) scratchAt(getPointerPos(e)); });
+
+    scratchCanvas.addEventListener("touchstart", (e) => { isScratching = true; scratchAt(getPointerPos(e)); }, { passive: true });
+    scratchCanvas.addEventListener("touchmove", (e) => { if (isScratching) scratchAt(getPointerPos(e)); }, { passive: true });
+    scratchCanvas.addEventListener("touchend", () => { isScratching = false; });
+
+    document.getElementById("tapRevealBtn").addEventListener("click", completeScratchReveal);
+
+    /* ========================================================================
+       6. LIVE COUNTDOWN & .ICS CALENDAR DOWNLOAD
+       ======================================================================== */
+    function updateCountdown() {
+      const target = new Date(config.eventISO).getTime();
+      const diff = isNaN(target) ? 0 : Math.max(0, target - Date.now());
+      document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+
+    document.getElementById("saveCalBtn").addEventListener("click", () => {
+      const start = new Date(config.eventISO);
+      const validStart = isNaN(start.getTime()) ? new Date("2027-01-24T17:30:00+05:30") : start;
+      const end = new Date(validStart.getTime() + 4 * 3600000);
+      const fmt = d => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Storybook 1st Birthday Invite//EN",
+        "BEGIN:VEVENT",
+        `DTSTART:${fmt(validStart)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:${config.babyFullName} — 1st Birthday Celebration`,
+        `LOCATION:${config.venueName}, ${config.venueAddress}`,
+        `DESCRIPTION:Hosted by ${config.hostsName} | Dress Code: ${config.dressCode}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${config.babyShortName.toLowerCase().replace(/\s+/g, "-")}-1st-birthday.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Saved to calendar (.ics)");
+    });
+
+    /* ========================================================================
+       7. BLESSINGS WALL & ONE-TAP WHATSAPP RSVP
+       ======================================================================== */
+    function renderWishes() {
+      const list = document.getElementById("wishesList");
+      list.innerHTML = wishesData.map(item => `
+        <div class="wish-card">
+          <p class="wish-card-msg">"${item.wish}"</p>
+          <div class="wish-card-meta">
+            <strong>${item.name}</strong>
+            <span>${item.status}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".wish-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".wish-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        document.getElementById("guestWish").value = chip.getAttribute("data-wish");
+      });
+    });
+
+    document.getElementById("rsvpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const count = document.getElementById("guestCount").value;
+      const status = document.getElementById("guestAttend").value;
+      const wish = document.getElementById("guestWish").value.trim() || "Happy 1st Birthday, little star!";
+
+      wishesData.unshift({ name, status, wish });
+      renderWishes();
+
+      const waMsg = encodeURIComponent(
+        `Hi! RSVP for ${config.babyShortName}'s 1st Birthday:\n` +
+        `Name: ${name}\nGuests: ${count}\nAttendance: ${status}\nWish: "${wish}"`
+      );
+      const phone = config.whatsappNumber.replace(/[^\d]/g, "");
+      document.getElementById("waConfirmBtn").href = phone
+        ? `https://wa.me/${phone}?text=${waMsg}`
+        : `https://wa.me/?text=${waMsg}`;
+
+      document.getElementById("rsvpConfirmBox").classList.add("show");
+      showToast("Wish added! Tap Confirm on WhatsApp");
+    });
+
+    /* ========================================================================
+       8. STUDIO CUSTOMIZE DRAWER + CLIENT INDEX.HTML EXPORTER
+       ======================================================================== */
+    const drawer = document.getElementById("studioDrawer");
+    const scrim = document.getElementById("drawerScrim");
+
+    function toggleDrawer(open) {
+      drawer.classList.toggle("open", open);
+      scrim.classList.toggle("open", open);
+    }
+
+    document.getElementById("studioBtn").addEventListener("click", () => toggleDrawer(true));
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleDrawer(false));
+    scrim.addEventListener("click", () => toggleDrawer(false));
+
+    document.querySelectorAll("[data-theme-pick]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        config.theme = btn.getAttribute("data-theme-pick");
+        document.body.setAttribute("data-theme", config.theme);
+        document.querySelectorAll("[data-theme-pick]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.getElementById("stPhotoUpload").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        config.babyPhotoDataUrl = ev.target.result;
+        syncUI();
+        showToast("Baby photo uploaded");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("resetPhotoBtn").addEventListener("click", () => {
+      config.babyPhotoDataUrl = "";
+      document.getElementById("stPhotoUpload").value = "";
+      syncUI();
+      showToast("Restored storybook teddy illustration");
+    });
+
+    function syncUI() {
+      document.body.setAttribute("data-theme", config.theme);
+      document.body.classList.toggle("clean-mode", !!config.cleanMode);
+      document.title = `${config.babyShortName} Turns One — 1st Birthday Invitation`;
+
+      document.getElementById("covBabyName").textContent = config.babyShortName;
+      document.getElementById("heroFullName").textContent = config.babyFullName;
+      document.getElementById("heroDisplayDate").textContent = config.displayDate;
+      document.getElementById("heroDisplayTime").textContent = config.displayTime;
+      document.getElementById("scratchRevealText").textContent = config.scratchDateText;
+      document.getElementById("venueNameDisplay").textContent = config.venueName;
+      document.getElementById("venueAddrDisplay").textContent = config.venueAddress;
+      document.getElementById("mapsLinkBtn").href = config.googleMapsUrl;
+      document.getElementById("wishesWallTitle").textContent = `Warm Wishes for ${config.babyShortName}`;
+      document.getElementById("hostsDisplay").textContent = config.hostsName;
+      document.getElementById("dressDisplay").textContent = config.dressCode;
+
+      const pInner = document.getElementById("portraitInner");
+      const pImg = document.getElementById("babyPhotoImg");
+      if (config.babyPhotoDataUrl) {
+        pImg.src = config.babyPhotoDataUrl;
+        pInner.classList.add("has-photo");
+      } else {
+        pImg.removeAttribute("src");
+        pInner.classList.remove("has-photo");
+      }
+
+      // Sync Studio Inputs
+      document.querySelectorAll("[data-theme-pick]").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-theme-pick") === config.theme);
+      });
+      document.getElementById("stShortName").value = config.babyShortName;
+      document.getElementById("stFullName").value = config.babyFullName;
+      document.getElementById("stEventISO").value = config.eventISO;
+      document.getElementById("stScratchDate").value = config.scratchDateText;
+      document.getElementById("stDisplayDate").value = config.displayDate;
+      document.getElementById("stDisplayTime").value = config.displayTime;
+      document.getElementById("stVenueName").value = config.venueName;
+      document.getElementById("stVenueAddr").value = config.venueAddress;
+      document.getElementById("stMapsUrl").value = config.googleMapsUrl;
+      document.getElementById("stWhatsapp").value = config.whatsappNumber;
+      document.getElementById("stHosts").value = config.hostsName;
+      document.getElementById("stDress").value = config.dressCode;
+
+      updateCountdown();
+    }
+
+    function pullStudioInputs() {
+      config.babyShortName = document.getElementById("stShortName").value.trim() || "Aarav";
+      config.babyFullName = document.getElementById("stFullName").value.trim() || "Aarav Sharma";
+      config.eventISO = document.getElementById("stEventISO").value.trim() || "2027-01-24T17:30:00+05:30";
+      config.scratchDateText = document.getElementById("stScratchDate").value.trim() || "24 JAN 2027";
+      config.displayDate = document.getElementById("stDisplayDate").value.trim() || "Sunday, 24 January 2027";
+      config.displayTime = document.getElementById("stDisplayTime").value.trim() || "5:30 PM Onwards · Nagpur";
+      config.venueName = document.getElementById("stVenueName").value.trim() || "The Pride Hotel — Orchid Lawn";
+      config.venueAddress = document.getElementById("stVenueAddr").value.trim() || "Wardha Road, Near Airport, Nagpur";
+      config.googleMapsUrl = document.getElementById("stMapsUrl").value.trim() || "https://maps.google.com";
+      config.whatsappNumber = document.getElementById("stWhatsapp").value.trim() || "919876543210";
+      config.hostsName = document.getElementById("stHosts").value.trim() || "Rohan & Sneha Sharma";
+      config.dressCode = document.getElementById("stDress").value.trim() || "Pastel / Smart Casual";
+    }
+
+    document.getElementById("applyStudioBtn").addEventListener("click", () => {
+      pullStudioInputs();
+      syncUI();
+      toggleDrawer(false);
+      showToast("Invitation updated live");
+    });
+
+    document.getElementById("replayCoverBtn").addEventListener("click", () => {
+      toggleDrawer(false);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      coverOverlay.classList.remove("opened");
+      initScratchCard();
+    });
+
+    document.getElementById("cleanModeBtn").addEventListener("click", () => {
+      config.cleanMode = true;
+      document.body.classList.add("clean-mode");
+      toggleDrawer(false);
+      showToast("Clean Reel Mode ON — Triple-tap footer credit to restore");
+    });
+
+    // Triple-tap footer credit to restore Studio button
+    let creditTaps = 0;
+    let creditTimer = null;
+    document.getElementById("footerCredit").addEventListener("click", () => {
+      if (!document.body.classList.contains("clean-mode")) return;
+      creditTaps++;
+      clearTimeout(creditTimer);
+      creditTimer = setTimeout(() => { creditTaps = 0; }, 700);
+      if (creditTaps >= 3) {
+        config.cleanMode = false;
+        document.body.classList.remove("clean-mode");
+        creditTaps = 0;
+        showToast("Studio button restored");
+      }
+    });
+
+    // Download Standalone Client index.html (with Studio hidden by default)
+    document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+      pullStudioInputs();
+      syncUI();
+      const exportCfg = Object.assign({}, config, { cleanMode: true });
+      const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const serialized = JSON.stringify(exportCfg, null, 2);
+      const updatedHtml = rawHtml.replace(
+        /const DEFAULT_CONFIG = \{[\s\S]*?\};/,
+        `const DEFAULT_CONFIG = ${serialized};`
+      );
+      const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Client index.html downloaded!");
+    });
+
+    /* ========================================================================
+       9. BOOT ON WINDOW LOAD
+       ======================================================================== */
+    window.onload = function () {
+      syncUI();
+      initScratchCard();
+      renderWishes();
+    };
+  </script>
+</body>
+</html>
+```
