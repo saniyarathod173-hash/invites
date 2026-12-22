@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shubh Griha Pravesh — Deshmukh Family Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF6EB;
+      --card: #FFFDF8;
+      --maroon: #7A1E24;
+      --maroon-deep: #531116;
+      --saffron: #D97724;
+      --gold: #C89B4B;
+      --ink: #2E1F1B;
+      --muted: #6E5850;
+      --border: #E8D5B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: radial-gradient(circle at 50% 0%, rgba(217,119,36,0.12), transparent 55%);
+    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .royal { font-family: 'Cinzel', Georgia, serif; }
+
+    /* Cover Screen */
+    #cover {
+      position: fixed; inset: 0; z-index: 999;
+      background: radial-gradient(circle at center, #7F2127 0%, #4A0E13 100%);
+      color: #FDF5E6;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 26px; text-align: center;
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+    }
+    #cover.opened { opacity: 0; transform: scale(1.05); visibility: hidden; pointer-events: none; }
+    .cover-box {
+      width: 100%; max-width: 360px;
+      border: 1.5px solid rgba(226,184,107,0.65);
+      border-radius: 22px;
+      padding: 40px 24px 34px;
+      background: rgba(65,12,17,0.55);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .shloka { font-size: 15px; color: #F0C97E; letter-spacing: 0.6px; margin-bottom: 14px; }
+    .cov-h { font-size: 26px; letter-spacing: 2px; color: #FFF8EC; margin-bottom: 8px; }
+    .cov-fam { font-size: 20px; color: #EED4A2; font-style: italic; margin-bottom: 28px; }
+    .kalash-btn {
+      width: 114px; height: 114px; border-radius: 50%; border: 2px solid #F2D28B; cursor: pointer;
+      background: radial-gradient(circle at 30% 30%, #F2D084, #C4903A 70%, #8A5D18 100%);
+      color: #4A0E13;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35), 0 0 0 6px rgba(242,210,139,0.16);
+      animation: glow 2.2s infinite;
+    }
+    .kalash-btn:active { transform: scale(0.95); }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 12px 30px rgba(0,0,0,0.35), 0 0 0 0 rgba(242,210,139,0.45); }
+      50% { box-shadow: 0 12px 30px rgba(0,0,0,0.35), 0 0 0 14px rgba(242,210,139,0); }
+    }
+    .cover-hint { font-size: 12px; color: #E9CFA0; }
+
+    /* Main Container */
+    .wrap { max-width: 460px; margin: 0 auto; padding: 14px 16px 96px; }
+    .toran { width: 100%; display: block; margin-bottom: -8px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(122,30,36,0.06);
+      position: relative;
+    }
+    .hero {
+      text-align: center;
+      border: 1.5px solid var(--gold);
+      padding-top: 28px;
+    }
+    .ganesh-top { font-size: 14px; font-weight: 600; color: var(--maroon); margin-bottom: 10px; letter-spacing: 0.4px; }
+    .hero-sub { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--saffron); font-weight: 700; margin-bottom: 8px; }
+    .hero h1 { font-size: 32px; color: var(--maroon); letter-spacing: 1.2px; line-height: 1.15; margin-bottom: 6px; }
+    .hero .newhome { font-size: 24px; font-style: italic; color: var(--ink); margin-bottom: 14px; }
+    .hero .msg { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+    .muhurat-pill {
+      display: inline-block; padding: 12px 22px; border-radius: 16px;
+      background: linear-gradient(135deg, #FDF4E3, #F8E8CC);
+      border: 1px solid var(--gold);
+    }
+    .muhurat-pill strong { display: block; font-size: 15px; color: var(--maroon); }
+    .muhurat-pill span { font-size: 12px; color: var(--muted); }
+
+    /* Section Headings */
+    .sec-tag { font-size: 10.5px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--saffron); font-weight: 700; text-align: center; margin-bottom: 4px; }
+    .sec-title { font-size: 27px; text-align: center; color: var(--maroon); margin-bottom: 16px; font-weight: 600; }
+
+    /* Countdown */
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cd-box {
+      background: #FDF7EC; border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 6px; text-align: center;
+    }
+    .cd-num { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 700; color: var(--maroon); line-height: 1; }
+    .cd-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-top: 6px; }
+
+    /* Schedule */
+    .sched { display: flex; flex-direction: column; gap: 12px; }
+    .s-card {
+      padding: 15px 16px; border-radius: 16px;
+      background: #FCF7EE; border-left: 4px solid var(--maroon);
+      border-top: 1px solid #EFE0C8; border-right: 1px solid #EFE0C8; border-bottom: 1px solid #EFE0C8;
+    }
+    .s-time { font-size: 11.5px; font-weight: 700; color: var(--saffron); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+    .s-card h4 { font-size: 16px; color: var(--ink); margin-bottom: 3px; }
+    .s-card p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    /* Venue */
+    .venue-box { text-align: center; }
+    .v-name { font-size: 23px; font-weight: 600; color: var(--maroon); margin-bottom: 6px; }
+    .v-addr { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 12px; border-radius: 14px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--maroon); color: #FFF8EC; }
+    .btn-outline { background: #FDF6E8; color: var(--maroon); border: 1px solid var(--gold); }
+    .btn-wa { background: #1E7E45; color: #fff; width: 100%; padding: 15px; font-size: 14px; }
+
+    /* RSVP */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: #FFFDF8;
+      font-family: inherit; font-size: 14px; color: var(--ink); outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--maroon); }
+
+    .hosts { text-align: center; padding: 8px 0; }
+    .hosts p { font-size: 13px; color: var(--muted); }
+    .hosts strong { display: block; font-size: 22px; color: var(--maroon); margin-top: 4px; }
+    .credit { text-align: center; font-size: 11px; color: #A28D7D; margin-top: 14px; }
+
+    .bnav {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 32px); max-width: 420px;
+      background: rgba(255,253,248,0.94); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 999px;
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px;
+      box-shadow: 0 10px 28px rgba(83,17,22,0.16); z-index: 50;
+    }
+    .bnav a { text-decoration: none; text-align: center; padding: 9px 4px; font-size: 11.5px; font-weight: 600; color: var(--ink); border-radius: 999px; }
+    .bnav a.hi { background: var(--maroon); color: #FFF8EC; }
+  </style>
+</head>
+<body>
+
+  <!-- COVER -->
+  <div id="cover">
+    <div class="cover-box">
+      <div class="shloka">॥ श्री गणेशाय नमः ॥</div>
+      <div class="royal cov-h">SHUBH GRIHA PRAVESH</div>
+      <div class="serif cov-fam" id="cov-fam">The Deshmukh Family</div>
+      <button class="kalash-btn" onclick="openInvite()" aria-label="Open Invitation">
+        <span style="font-size:28px; line-height:1;">🪔</span>
+        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; margin-top:5px;">Tap to Open</span>
+      </button>
+      <div class="cover-hint">Tap the auspicious seal to open your invite</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="wrap">
+    <!-- Decorative Marigold & Mango Leaf Toran -->
+    <svg class="toran" viewBox="0 0 420 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 10 Q105 42 210 10 Q315 42 420 10" stroke="#C89B4B" stroke-width="2" fill="none"/>
+      <g fill="#4F7942">
+        <ellipse cx="42" cy="24" rx="7" ry="13" transform="rotate(-15 42 24)"/>
+        <ellipse cx="84" cy="30" rx="7" ry="13"/>
+        <ellipse cx="126" cy="30" rx="7" ry="13"/>
+        <ellipse cx="168" cy="24" rx="7" ry="13" transform="rotate(15 168 24)"/>
+        <ellipse cx="252" cy="24" rx="7" ry="13" transform="rotate(-15 252 24)"/>
+        <ellipse cx="294" cy="30" rx="7" ry="13"/>
+        <ellipse cx="336" cy="30" rx="7" ry="13"/>
+        <ellipse cx="378" cy="24" rx="7" ry="13" transform="rotate(15 378 24)"/>
+      </g>
+      <g>
+        <circle cx="63" cy="24" r="8" fill="#E88B1E"/><circle cx="105" cy="28" r="9" fill="#F2B134"/>
+        <circle cx="147" cy="24" r="8" fill="#E88B1E"/><circle cx="210" cy="18" r="10" fill="#7A1E24"/>
+        <circle cx="273" cy="24" r="8" fill="#E88B1E"/><circle cx="315" cy="28" r="9" fill="#F2B134"/>
+        <circle cx="357" cy="24" r="8" fill="#E88B1E"/>
+      </g>
+    </svg>
+
+    <section class="card hero" id="top">
+      <div class="ganesh-top">॥ श्री गणेशाय नमः ॥</div>
+      <div class="hero-sub">Auspicious Housewarming Invitation</div>
+      <h1 class="royal">SHUBH GRIHA PRAVESH</h1>
+      <div class="serif newhome" id="home-title">“Aashirwad Villa”</div>
+      <p class="msg" id="hero-msg">With the blessings of Almighty and our elders, we are stepping into our new home. Your presence and warm blessings will make this new beginning truly auspicious.</p>
+      <div class="muhurat-pill">
+        <strong id="hero-date">Sunday, 14 February 2027</strong>
+        <span id="hero-time">Puja: 9:30 AM · Sneh Bhojan: 12:30 PM</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-tag">Shubh Muhurat</div>
+      <h3 class="serif sec-title">Celebration Countdown</h3>
+      <div class="cd-grid">
+        <div class="cd-box"><div class="cd-num" id="d">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="h">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="m">00</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="s">00</div><div class="cd-lbl">Secs</div></div>
+      </div>
+    </section>
+
+    <section class="card" id="schedule">
+      <div class="sec-tag">Programme</div>
+      <h3 class="serif sec-title">Puja & Lunch Schedule</h3>
+      <div class="sched" id="sched-list"></div>
+    </section>
+
+    <section class="card venue-box" id="venue">
+      <div class="sec-tag">Our New Address</div>
+      <h3 class="serif sec-title">Venue & Directions</h3>
+      <div class="serif v-name" id="v-name">Aashirwad Villa, Plot 42</div>
+      <p class="v-addr" id="v-addr">Near Traffic Park, Dharampeth, Nagpur, Maharashtra 440010</p>
+      <div class="btn-row">
+        <a id="maps-link" href="#" target="_blank" rel="noopener" class="btn btn-primary">📍 Open Google Maps</a>
+        <button type="button" onclick="downloadICS()" class="btn btn-outline">📅 Save to Calendar</button>
+      </div>
+    </section>
+
+    <section class="card" id="rsvp">
+      <div class="sec-tag">RSVP & Blessings</div>
+      <h3 class="serif sec-title">Confirm on WhatsApp</h3>
+      <div class="field">
+        <label for="g-name">Your Name / Family Name</label>
+        <input id="g-name" type="text" placeholder="e.g., Joshi Family" />
+      </div>
+      <div class="field">
+        <label for="g-count">Members Attending</label>
+        <select id="g-count">
+          <option value="2 Members">2 Members</option>
+          <option value="1 Member">1 Member</option>
+          <option value="3 Members">3 Members</option>
+          <option value="4 Members">4 Members</option>
+          <option value="5+ Members (Full Family)">5+ Members (Full Family)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="g-status">Message</label>
+        <select id="g-status">
+          <option value="We will attend the Griha Pravesh & Lunch!">We will attend the Puja & Lunch! 🙏</option>
+          <option value="We will join for Sneh Bhojan (Lunch)">We will join for Sneh Bhojan (Lunch) 🍽️</option>
+          <option value="Heartiest congratulations & blessings for your new home!">Heartiest congratulations & blessings! ✨</option>
+        </select>
+      </div>
+      <button type="button" onclick="sendWhatsAppRSVP()" class="btn btn-wa">💬 Send Confirmation on WhatsApp</button>
+    </section>
+
+    <div class="hosts">
+      <p>Warmly invited by,</p>
+      <strong class="serif" id="hosts-name">Prakash & Meera Deshmukh & Family</strong>
+    </div>
+    <div class="credit">Interactive Web Invitation · Demo Sample</div>
+  </main>
+
+  <nav class="bnav">
+    <a href="#top">Invite</a>
+    <a href="#schedule">Puja</a>
+    <a href="#venue">Map</a>
+    <a href="#rsvp" class="hi">RSVP</a>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // EDIT CLIENT DETAILS HERE (Takes 2 minutes per order!)
+    // =========================================================================
+    const INVITE_CONFIG = {
+      familyShort: "The Deshmukh Family",
+      homeName: "“Aashirwad Villa”",
+      eventISO: "2027-02-14T09:30:00+05:30",
+      displayDate: "Sunday, 14 February 2027",
+      displayTime: "Puja: 9:30 AM · Sneh Bhojan: 12:30 PM",
+      message: "With the blessings of Almighty and our elders, we are stepping into our new home. Your presence and warm blessings will make this new beginning truly auspicious.",
+      hosts: "Prakash & Meera Deshmukh & Family",
+      venueName: "Aashirwad Villa, Plot 42",
+      venueAddress: "Near Traffic Park, Dharampeth, Nagpur, Maharashtra 440010",
+      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Dharampeth+Nagpur+Maharashtra",
+      whatsappNumber: "919876543210", // Replace with client's 12-digit number (91 + 10 digits)
+      schedule: [
+        { time: "9:30 AM", title: "Ganesh Puja & Kalash Sthapana", desc: "Auspicious entry into our new abode with Vedic chants" },
+        { time: "10:45 AM", title: "Vastu Shanti & Satyanarayan Katha", desc: "Prayers for peace, health & prosperity" },
+        { time: "12:30 PM Onwards", title: "Sneh Bhojan (Family Lunch)", desc: "Traditional festive lunch with family & friends" }
+      ]
+    };
+
+    document.getElementById('cov-fam').textContent = INVITE_CONFIG.familyShort;
+    document.getElementById('home-title').textContent = INVITE_CONFIG.homeName;
+    document.getElementById('hero-date').textContent = INVITE_CONFIG.displayDate;
+    document.getElementById('hero-time').textContent = INVITE_CONFIG.displayTime;
+    document.getElementById('hero-msg').textContent = INVITE_CONFIG.message;
+    document.getElementById('hosts-name').textContent = INVITE_CONFIG.hosts;
+    document.getElementById('v-name').textContent = INVITE_CONFIG.venueName;
+    document.getElementById('v-addr').textContent = INVITE_CONFIG.venueAddress;
+    document.getElementById('maps-link').href = INVITE_CONFIG.googleMapsUrl;
+
+    const sl = document.getElementById('sched-list');
+    INVITE_CONFIG.schedule.forEach(item => {
+      sl.innerHTML += `<div class="s-card"><div class="s-time">${item.time}</div><h4>${item.title}</h4><p>${item.desc}</p></div>`;
+    });
+
+    function openInvite() { document.getElementById('cover').classList.add('opened'); }
+
+    const targetTime = new Date(INVITE_CONFIG.eventISO).getTime();
+    function tick() {
+      const diff = Math.max(0, targetTime - Date.now());
+      document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    tick(); setInterval(tick, 1000);
+
+    function sendWhatsAppRSVP() {
+      const name = document.getElementById('g-name').value.trim() || "Guest";
+      const count = document.getElementById('g-count').value;
+      const status = document.getElementById('g-status').value;
+      const text = `Namaste! RSVP for ${INVITE_CONFIG.familyShort} Griha Pravesh:\nName: ${name}\nGuests: ${count}\nMessage: ${status}`;
+      window.open(`https://wa.me/${INVITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function downloadICS() {
+      const dtStart = new Date(INVITE_CONFIG.eventISO);
+      const dtEnd = new Date(dtStart.getTime() + 5 * 3600000);
+      const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+        `DTSTART:${fmt(dtStart)}`, `DTEND:${fmt(dtEnd)}`,
+        `SUMMARY:Shubh Griha Pravesh - ${INVITE_CONFIG.familyShort}`,
+        `LOCATION:${INVITE_CONFIG.venueName}, ${INVITE_CONFIG.venueAddress}`,
+        `DESCRIPTION:Hosted by ${INVITE_CONFIG.hosts}`,
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = 'griha-pravesh-invite.ics';
+      a.click();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>25th Silver Jubilee — Rajesh & Sunita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0E1726;
+      --card: #152136;
+      --card-light: #1C2B45;
+      --silver: #DCE3EC;
+      --silver-muted: #9BAAC0;
+      --champagne: #DFC38D;
+      --border: rgba(220,227,236,0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--silver);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: radial-gradient(circle at 50% 0%, rgba(223,195,141,0.12), transparent 55%),
+                        radial-gradient(circle at 80% 90%, rgba(155,170,192,0.10), transparent 50%);
+    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .royal { font-family: 'Cinzel', Georgia, serif; }
+
+    /* Cover */
+    #cover {
+      position: fixed; inset: 0; z-index: 999;
+      background: radial-gradient(circle at center, #182742 0%, #0A111D 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 26px; text-align: center;
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+    }
+    #cover.opened { opacity: 0; transform: scale(1.05); visibility: hidden; pointer-events: none; }
+    .cov-frame {
+      width: 100%; max-width: 360px;
+      border: 1px solid rgba(223,195,141,0.5);
+      border-radius: 24px; padding: 44px 24px 36px;
+      background: rgba(16,26,44,0.75);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.45);
+    }
+    .cov-tag { font-size: 11px; letter-spacing: 2.8px; text-transform: uppercase; color: var(--champagne); margin-bottom: 10px; }
+    .cov-names { font-size: 38px; color: #FFFFFF; line-height: 1.1; margin-bottom: 8px; }
+    .cov-yrs { font-size: 14px; color: var(--silver-muted); letter-spacing: 2px; margin-bottom: 28px; }
+    .crest-btn {
+      width: 118px; height: 118px; border-radius: 50%; border: 1.5px solid #F2F5FA; cursor: pointer;
+      background: radial-gradient(circle at 30% 30%, #F4F7FB, #B8C4D4 65%, #758398 100%);
+      color: #0E1726;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      animation: shimmer 2.2s infinite;
+    }
+    .crest-btn:active { transform: scale(0.95); }
+    @keyframes shimmer {
+      0%, 100% { box-shadow: 0 12px 30px rgba(0,0,0,0.45), 0 0 0 0 rgba(220,227,236,0.45); }
+      50% { box-shadow: 0 12px 30px rgba(0,0,0,0.45), 0 0 0 14px rgba(220,227,236,0); }
+    }
+    .crest-25 { font-size: 36px; font-weight: 700; line-height: 1; }
+    .crest-lbl { font-size: 9px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; margin-top: 4px; }
+    .cov-hint { font-size: 12px; color: var(--silver-muted); }
+
+    /* Main */
+    .wrap { max-width: 460px; margin: 0 auto; padding: 20px 16px 96px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+    }
+    .hero {
+      text-align: center;
+      border: 1px solid rgba(223,195,141,0.45);
+      background: linear-gradient(180deg, #182742 0%, #131F34 100%);
+    }
+    .badge-25 {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      border: 1px solid rgba(223,195,141,0.55); color: var(--champagne);
+      font-size: 11px; letter-spacing: 2.2px; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 42px; color: #FFFFFF; line-height: 1.08; font-weight: 600; }
+    .hero .amp { color: var(--champagne); font-style: italic; }
+    .hero .sub { font-size: 13px; letter-spacing: 3px; color: var(--silver-muted); margin: 10px 0 16px; text-transform: uppercase; }
+    .hero .msg { font-size: 14px; color: #C5D0DF; line-height: 1.68; margin-bottom: 20px; }
+    .date-pill {
+      display: inline-block; padding: 12px 22px; border-radius: 14px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(223,195,141,0.38);
+    }
+    .date-pill strong { display: block; font-size: 15px; color: #FFFFFF; }
+    .date-pill span { font-size: 12px; color: var(--champagne); }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+    .stat { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 14px; padding: 12px 6px; }
+    .stat strong { font-family: 'Cinzel', serif; font-size: 20px; color: var(--champagne); display: block; }
+    .stat span { font-size: 10.5px; color: var(--silver-muted); }
+
+    .sec-tag { font-size: 10.5px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--champagne); text-align: center; margin-bottom: 4px; }
+    .sec-title { font-size: 28px; text-align: center; color: #FFFFFF; margin-bottom: 16px; font-weight: 500; }
+
+    /* Countdown */
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cd-box {
+      background: var(--card-light); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 6px; text-align: center;
+    }
+    .cd-num { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 600; color: #FFFFFF; line-height: 1; }
+    .cd-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--champagne); margin-top: 6px; }
+
+    /* Schedule */
+    .sched { display: flex; flex-direction: column; gap: 12px; }
+    .s-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px; border-radius: 14px; background: var(--card-light); border: 1px solid var(--border);
+    }
+    .s-time {
+      min-width: 78px; padding: 6px 8px; border-radius: 10px;
+      background: rgba(223,195,141,0.16); color: var(--champagne);
+      border: 1px solid rgba(223,195,141,0.35);
+      font-size: 11.5px; font-weight: 600; text-align: center;
+    }
+    .s-item h4 { font-size: 15px; color: #FFFFFF; margin-bottom: 3px; }
+    .s-item p { font-size: 12.5px; color: var(--silver-muted); line-height: 1.45; }
+
+    /* Venue */
+    .venue-box { text-align: center; }
+    .v-name { font-size: 23px; color: #FFFFFF; margin-bottom: 6px; }
+    .v-addr { font-size: 13.5px; color: var(--silver-muted); line-height: 1.55; margin-bottom: 18px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 12px; border-radius: 14px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-primary { background: linear-gradient(135deg, #E8CFA0, #C9A461); color: #0E1726; }
+    .btn-outline { background: transparent; color: var(--silver); border: 1px solid rgba(220,227,236,0.35); }
+    .btn-wa { background: #1E824C; color: #FFFFFF; width: 100%; padding: 15px; font-size: 14px; }
+
+    /* RSVP */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--silver-muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: #0F1A2C;
+      font-family: inherit; font-size: 14px; color: #FFFFFF; outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--champagne); }
+
+    .hosts { text-align: center; padding: 8px 0; }
+    .hosts p { font-size: 13px; color: var(--silver-muted); }
+    .hosts strong { display: block; font-size: 22px; color: var(--champagne); margin-top: 4px; }
+    .credit { text-align: center; font-size: 11px; color: #6B7B93; margin-top: 14px; }
+
+    .bnav {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 32px); max-width: 420px;
+      background: rgba(18,30,49,0.92); backdrop-filter: blur(12px);
+      border: 1px solid rgba(223,195,141,0.32); border-radius: 999px;
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45); z-index: 50;
+    }
+    .bnav a { text-decoration: none; text-align: center; padding: 9px 4px; font-size: 11.5px; font-weight: 600; color: var(--silver); border-radius: 999px; }
+    .bnav a.hi { background: var(--champagne); color: #0E1726; }
+  </style>
+</head>
+<body>
+
+  <!-- COVER -->
+  <div id="cover">
+    <div class="cov-frame">
+      <div class="cov-tag">Silver Jubilee Celebration</div>
+      <h2 class="serif cov-names" id="cov-couple">Rajesh &amp; Sunita</h2>
+      <div class="cov-yrs">2002 — 2027</div>
+      <button class="crest-btn" onclick="openInvite()" aria-label="Open Invitation">
+        <span class="royal crest-25">25</span>
+        <span class="crest-lbl">Tap to Open</span>
+      </button>
+      <div class="cov-hint">Tap the silver crest to unveil the evening</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="wrap">
+    <section class="card hero" id="top">
+      <div class="badge-25">25th Wedding Anniversary</div>
+      <h1 class="serif" id="hero-couple">Rajesh <span class="amp">&amp;</span> Sunita</h1>
+      <div class="sub">25 Years of Love · 2002 — 2027</div>
+      <p class="msg" id="hero-msg">Twenty-five golden years of laughter, partnership, and grace. Join us for an intimate evening of music, blessings, and dinner as we celebrate our parents' Silver Jubilee.</p>
+      <div class="date-pill">
+        <strong id="hero-date">Sunday, 7 March 2027</strong>
+        <span id="hero-time">7:00 PM Onwards · Nagpur</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>25</strong><span>Years</span></div>
+        <div class="stat"><strong>300</strong><span>Months</span></div>
+        <div class="stat"><strong>∞</strong><span>Memories</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-tag">The Evening Awaits</div>
+      <h3 class="serif sec-title">Countdown to Jubilee Night</h3>
+      <div class="cd-grid">
+        <div class="cd-box"><div class="cd-num" id="d">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="h">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="m">00</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="s">00</div><div class="cd-lbl">Secs</div></div>
+      </div>
+    </section>
+
+    <section class="card" id="schedule">
+      <div class="sec-tag">Order of the Evening</div>
+      <h3 class="serif sec-title">Celebration Schedule</h3>
+      <div class="sched" id="sched-list"></div>
+    </section>
+
+    <section class="card venue-box" id="venue">
+      <div class="sec-tag">Venue</div>
+      <h3 class="serif sec-title">Gala Location</h3>
+      <div class="serif v-name" id="v-name">Radisson Blu Hotel — Grand Ballroom</div>
+      <p class="v-addr" id="v-addr">7, Wardha Road, Chatrapati Square, Nagpur, Maharashtra 440015</p>
+      <div class="btn-row">
+        <a id="maps-link" href="#" target="_blank" rel="noopener" class="btn btn-primary">📍 Google Maps</a>
+        <button type="button" onclick="downloadICS()" class="btn btn-outline">📅 Save Date</button>
+      </div>
+    </section>
+
+    <section class="card" id="rsvp">
+      <div class="sec-tag">Kindly Respond</div>
+      <h3 class="serif sec-title">WhatsApp RSVP</h3>
+      <div class="field">
+        <label for="g-name">Your Name</label>
+        <input id="g-name" type="text" placeholder="e.g., Dr. Anil & Kavita Verma" />
+      </div>
+      <div class="field">
+        <label for="g-count">Number of Guests</label>
+        <select id="g-count">
+          <option value="2 Guests">2 Guests</option>
+          <option value="1 Guest">1 Guest</option>
+          <option value="3 Guests">3 Guests</option>
+          <option value="4 Guests">4 Guests</option>
+          <option value="5+ Guests">5+ Guests</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="g-status">Attendance</label>
+        <select id="g-status">
+          <option value="Delighted to attend the Silver Jubilee!">Delighted to attend! 🥂</option>
+          <option value="Sending our warmest wishes for 25 glorious years!">Sending warmest wishes! ✨</option>
+        </select>
+      </div>
+      <button type="button" onclick="sendWhatsAppRSVP()" class="btn btn-wa">💬 Confirm on WhatsApp</button>
+    </section>
+
+    <div class="hosts">
+      <p>Hosted with love by their children,</p>
+      <strong class="serif" id="hosts-name">Aayush, Aditi &amp; Family</strong>
+      <p style="margin-top:4px; font-size:12px;">Dress Code: Silver, Ivory or Formal Indian</p>
+    </div>
+    <div class="credit">Interactive Web Invitation · Demo Sample</div>
+  </main>
+
+  <nav class="bnav">
+    <a href="#top">Invite</a>
+    <a href="#schedule">Evening</a>
+    <a href="#venue">Map</a>
+    <a href="#rsvp" class="hi">RSVP</a>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // EDIT CLIENT DETAILS HERE (Takes 2 minutes per order!)
+    // =========================================================================
+    const INVITE_CONFIG = {
+      couplePlain: "Rajesh & Sunita",
+      partner1: "Rajesh",
+      partner2: "Sunita",
+      eventISO: "2027-03-07T19:00:00+05:30",
+      displayDate: "Sunday, 7 March 2027",
+      displayTime: "7:00 PM Onwards · Nagpur",
+      message: "Twenty-five golden years of laughter, partnership, and grace. Join us for an intimate evening of music, blessings, and dinner as we celebrate our parents' Silver Jubilee.",
+      hosts: "Aayush, Aditi & Family",
+      venueName: "Radisson Blu Hotel — Grand Ballroom",
+      venueAddress: "7, Wardha Road, Chatrapati Square, Nagpur, Maharashtra 440015",
+      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Hotel+Nagpur",
+      whatsappNumber: "919876543210", // Replace with client's 12-digit number (91 + 10 digits)
+      schedule: [
+        { time: "7:00 PM", title: "Welcome Drinks & Live Ghazals", desc: "Warm greetings, starters & photo lounge" },
+        { time: "8:15 PM", title: "Vow Renewal & Cake Ceremony", desc: "Family tribute, ring exchange & silver jubilee cake" },
+        { time: "9:00 PM", title: "Gala Dinner & Music", desc: "Celebratory dinner with family & close friends" }
+      ]
+    };
+
+    document.getElementById('cov-couple').textContent = INVITE_CONFIG.couplePlain;
+    document.getElementById('hero-couple').innerHTML = `${INVITE_CONFIG.partner1} <span class="amp">&amp;</span> ${INVITE_CONFIG.partner2}`;
+    document.getElementById('hero-date').textContent = INVITE_CONFIG.displayDate;
+    document.getElementById('hero-time').textContent = INVITE_CONFIG.displayTime;
+    document.getElementById('hero-msg').textContent = INVITE_CONFIG.message;
+    document.getElementById('hosts-name').textContent = INVITE_CONFIG.hosts;
+    document.getElementById('v-name').textContent = INVITE_CONFIG.venueName;
+    document.getElementById('v-addr').textContent = INVITE_CONFIG.venueAddress;
+    document.getElementById('maps-link').href = INVITE_CONFIG.googleMapsUrl;
+
+    const sl = document.getElementById('sched-list');
+    INVITE_CONFIG.schedule.forEach(item => {
+      sl.innerHTML += `<div class="s-item"><div class="s-time">${item.time}</div><div><h4>${item.title}</h4><p>${item.desc}</p></div></div>`;
+    });
+
+    function openInvite() { document.getElementById('cover').classList.add('opened'); }
+
+    const targetTime = new Date(INVITE_CONFIG.eventISO).getTime();
+    function tick() {
+      const diff = Math.max(0, targetTime - Date.now());
+      document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    tick(); setInterval(tick, 1000);
+
+    function sendWhatsAppRSVP() {
+      const name = document.getElementById('g-name').value.trim() || "Guest";
+      const count = document.getElementById('g-count').value;
+      const status = document.getElementById('g-status').value;
+      const text = `Hello! RSVP for ${INVITE_CONFIG.couplePlain}'s 25th Anniversary:\nName: ${name}\nGuests: ${count}\nResponse: ${status}`;
+      window.open(`https://wa.me/${INVITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function downloadICS() {
+      const dtStart = new Date(INVITE_CONFIG.eventISO);
+      const dtEnd = new Date(dtStart.getTime() + 4 * 3600000);
+      const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+        `DTSTART:${fmt(dtStart)}`, `DTEND:${fmt(dtEnd)}`,
+        `SUMMARY:${INVITE_CONFIG.couplePlain} - 25th Silver Jubilee`,
+        `LOCATION:${INVITE_CONFIG.venueName}, ${INVITE_CONFIG.venueAddress}`,
+        `DESCRIPTION:Hosted by ${INVITE_CONFIG.hosts}`,
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = '25th-anniversary-invite.ics';
+      a.click();
+    }
+  </script>
+</body>
+</html>
